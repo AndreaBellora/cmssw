@@ -21,6 +21,6 @@ process.out = cms.OutputModule("PoolOutputModule",
 )
 
 process.e = cms.EndPath(process.out)
-process.PixelSLinkDataInputSource.fileNames = ['file:/afs/cern.ch/user/a/abellora/workarea/Work/CT-PPS/POStoCMSSW/CMSSW_11_3_0/src/IORawData/SiPixelInputSources/test/PixelAlive_1463_548.dmp']
+process.PixelSLinkDataInputSource.fileNames = ['file:PixelAlive_1463_548.dmp']
 
 

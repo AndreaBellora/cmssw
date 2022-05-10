@@ -18,7 +18,7 @@ process.MessageLogger = cms.Service("MessageLogger",
 
 # number of events
 process.maxEvents = cms.untracked.PSet(
-  input = cms.untracked.int32(int($N_EVENTS))
+  input = cms.untracked.int32(1000000)
 )
 
 # LHCInfo plotter
@@ -54,6 +54,24 @@ process.ctppsProtonReconstructionPlotter = cms.EDAnalyzer("CTPPSProtonReconstruc
   outputFile = cms.string("$OUT_PROTONS")
 )
 
+process.CTPPSProtonReconstructionSimulationValidator = cms.EDAnalyzer("CTPPSProtonReconstructionSimulationValidator",
+  tagHepMCBeforeSmearing = cms.InputTag("generator", "unsmeared"),
+  tagHepMCAfterSmearing = cms.InputTag("beamDivergenceVtxGenerator", ""),
+  tagRecoProtonsSingleRP = cms.InputTag("ctppsProtons", "singleRP"),
+  tagRecoProtonsMultiRP = cms.InputTag("ctppsProtons", "multiRP"),
+  lhcInfoLabel = cms.string(""),
+  
+  outputFile = cms.string("validator_$OUT_PROTONS")
+)
+
+process.output = cms.OutputModule("PoolOutputModule",
+    fileName = cms.untracked.string("$OUT_PROTONS"),
+    outputCommands = cms.untracked.vstring("keep *_ctppsProtons_*_*","keep *_ctppsLocalTrackLiteProducer_*_*")
+    # outputCommands = cms.untracked.vstring("keep *")
+)
+
+process.out = cms.EndPath(process.output)
+
 # processing path
 process.p = cms.Path(
   process.generator
@@ -62,8 +80,9 @@ process.p = cms.Path(
 
   * process.reco_local
   * process.ctppsProtons
+  * process.CTPPSProtonReconstructionSimulationValidator
 
-  * process.ctppsLHCInfoPlotter
-  * process.ctppsTrackDistributionPlotter
-  * process.ctppsProtonReconstructionPlotter
+  # * process.ctppsLHCInfoPlotter
+  # * process.ctppsTrackDistributionPlotter
+  # * process.ctppsProtonReconstructionPlotter
 )

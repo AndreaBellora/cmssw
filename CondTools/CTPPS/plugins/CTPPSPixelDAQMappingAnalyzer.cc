@@ -38,39 +38,38 @@ public:
 void CTPPSPixelDAQMappingAnalyzer::analyze(const edm::Event& e, const edm::EventSetup& context) {
   using namespace edm;
 
-  /*edm::eventsetup::EventSetupRecordKey recordKey(edm::eventsetup::EventSetupRecordKey::TypeTag::findType("CTPPSPixelDAQMappingRcd"));
-    if( recordKey.type() == edm::eventsetup::EventSetupRecordKey::TypeTag()) {
-      //record not found
-      std::cout <<"Record \"CTPPSPixelDAQMappingRcd"<<"\" does not exist "<<std::endl;
-    }*/
+  edm::eventsetup::EventSetupRecordKey recordKey(edm::eventsetup::EventSetupRecordKey::TypeTag::findType("CTPPSPixelDAQMappingRcd"));
+  if( recordKey.type() == edm::eventsetup::EventSetupRecordKey::TypeTag()) {
+    //record not found
+    std::cout <<"Record \"CTPPSPixelDAQMappingRcd"<<"\" does not exist "<<std::endl;
+  }
 
   //this part gets the handle of the event source and the record (i.e. the Database)
   if (e.id().run() == daqmappingiov_) {
     ESHandle<CTPPSPixelDAQMapping> mapping = context.getHandle(tokenMapping_);
 
     // print mapping
-    /*printf("* DAQ mapping\n");
-      for (const auto &p : mapping->ROCMapping)
-      std::cout << "    " << p.first << " -> " << p.second << std::endl;*/
+    printf("* DAQ mapping\n");
+    for (const auto &p : mapping->ROCMapping)
+      std::cout << "    " << p.first << " -> " << p.second << std::endl;
   }
 
-  //edm::eventsetup::EventSetupRecordKey recordKey(edm::eventsetup::EventSetupRecordKey::TypeTag::findType("CTPPSPixelAnalysisMaskRcd"));
-  //if( recordKey.type() == edm::eventsetup::EventSetupRecordKey::TypeTag()) {
-  //record not found
-  //std::cout <<"Record \"CTPPSPixelAnalysisMaskRcd"<<"\" does not exist "<<std::endl;
-  //}
+  edm::eventsetup::EventSetupRecordKey recordKey_mask(edm::eventsetup::EventSetupRecordKey::TypeTag::findType("CTPPSPixelAnalysisMaskRcd"));
+  if( recordKey_mask.type() == edm::eventsetup::EventSetupRecordKey::TypeTag()) {
+  // record not found
+  std::cout <<"Record \"CTPPSPixelAnalysisMaskRcd"<<"\" does not exist "<<std::endl;
+  }
 
   if (e.id().run() == analysismaskiov_) {
     // get analysis mask to mask channels
     ESHandle<CTPPSPixelAnalysisMask> analysisMask = context.getHandle(tokenMask_);
 
     // print mask
-    /*printf("* mask\n");
-      for (const auto &p : analysisMask->analysisMask)
-        cout << "    " << p.first
-        << ": fullMask=" << p.second.fullMask
-        << ", number of masked channels " << p.second.maskedPixels.size() << endl;
-      */
+    printf("* mask\n");
+    for (const auto &p : analysisMask->analysisMask)
+      cout << "    " << p.first
+      << ": fullMask=" << p.second.fullMask
+      << ", number of masked channels " << p.second.maskedPixels.size() << endl;
   }
 }
 DEFINE_FWK_MODULE(CTPPSPixelDAQMappingAnalyzer);

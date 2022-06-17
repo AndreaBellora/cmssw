@@ -10,7 +10,7 @@ def SetConditions(process):
   # chose GT
   process.load('Configuration.StandardSequences.FrontierConditions_GlobalTag_cff')
 #  process.GlobalTag = GlobalTag(process.GlobalTag, "112X_dataRun2_v6")
-  process.GlobalTag = GlobalTag(process.GlobalTag, "auto:run3_data")
+  process.GlobalTag = GlobalTag(process.GlobalTag, "123X_dataRun3_Prompt_v10")
 
   # chose LHCInfo
   UseLHCInfoGT(process)

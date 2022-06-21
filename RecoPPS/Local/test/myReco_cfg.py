@@ -10,7 +10,7 @@ def SetConditions(process):
   # chose GT
   process.load('Configuration.StandardSequences.FrontierConditions_GlobalTag_cff')
 #  process.GlobalTag = GlobalTag(process.GlobalTag, "112X_dataRun2_v6")
-  process.GlobalTag = GlobalTag(process.GlobalTag, "auto:run3_data")
+  process.GlobalTag = GlobalTag(process.GlobalTag, "123X_dataRun3_Prompt_v10")
 
   # chose LHCInfo
   UseLHCInfoGT(process)
@@ -40,12 +40,7 @@ process.MessageLogger = cms.Service("MessageLogger",
 
 # raw data source
 process.source = cms.Source("PoolSource",
-  fileNames = cms.untracked.vstring("file:/eos/project-c/ctpps/subsystems/Pixel/Commissioning_2022/Global/Run_352929/PPS_RAW.root"),
-
-  inputCommands = cms.untracked.vstring(
-    'drop *',
-    'keep FEDRawDataCollection_*_*_*'
-  )
+  fileNames = cms.untracked.vstring("file:/eos/project-c/ctpps/subsystems/Pixel/Commissioning_2022/Global/Run_353709/ALCAPPS_RAW.root"),
 )
 
 process.maxEvents = cms.untracked.PSet(
@@ -65,31 +60,22 @@ process.load("RecoPPS.Configuration.recoCTPPS_cff")
 SetConditions(process)
 CheckConditions()
 
-process.output = cms.OutputModule("PoolOutputModule",
-    fileName = cms.untracked.string('/eos/project-c/ctpps/subsystems/Pixel/Commissioning_2022/Global/Run_352929/PPS_AOD.root'),
-    outputCommands = cms.untracked.vstring("drop *","keep CTPPS*_*_*_*")
-)
-## load DQM framework
-process.load("DQM.Integration.config.environment_cfi")
-process.dqmEnv.subSystemFolder = "CTPPS"
-process.dqmEnv.eventInfoFolder = "EventInfo"
-process.dqmSaver.path = ""
-process.dqmSaver.tag = "CTPPS"
+# Activate when analyzing ALCAPPS dataset
+# process.ctppsPixelDigis.inputLabel = cms.InputTag("hltPPSCalibrationRaw")
+# process.ctppsDiamondRawToDigi.rawDataTag = cms.InputTag("hltPPSCalibrationRaw")
+# process.totemRPRawToDigi.rawDataTag = cms.InputTag("hltPPSCalibrationRaw")
 
-## CTPPS DQM modules
-process.load("DQM.CTPPS.ctppsDQM_cff")
+process.output = cms.OutputModule("PoolOutputModule",
+    fileName = cms.untracked.string('PPS_AOD.root'),
+    outputCommands = cms.untracked.vstring("keep *")
+)
 
 # processing sequences
 process.path = cms.Path(
   process.ctppsRawToDigi
   * process.recoCTPPS
-#  * process.ctppsProtonReconstructionPlotter
-#  * process.ctppsDQMOfflineSource
-#  * process.ctppsDQMOfflineHarvest
 )
 
 process.end_path = cms.EndPath(
-#  process.dqmEnv +
-#  process.dqmSaver +
   process.output
 )

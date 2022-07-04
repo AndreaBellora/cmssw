@@ -1,4 +1,7 @@
 #include <memory>
+#include "TROOT.h"
+#include "TSystem.h"
+
 #include "utils.C"
 
 using namespace std;
@@ -20,6 +23,12 @@ void analysisMacro(
     TString inFileName="/eos/cms/store/group/dpg_ctpps/comm_ctpps/Commissioning_2022/ZeroBias0/ZeroBias_Run354332/220625_074448/0000/PPS_AOD_118.root",
     TString outFileName="out.root"
 ){
+    // Enable FWLite
+    gSystem->Load("libFWCoreFWLite.so");
+    FWLiteEnabler::enable();
+    gSystem->Load("libDataFormatsFWLite.so");
+    gSystem->Load("libDataFormatsPatCandidates.so");
+
     auto f_in = make_unique<TFile>(inFileName);
     TTree *events = (TTree*)f_in->Get("Events");
     CTPPSPixelDetId detId(1,0,3);

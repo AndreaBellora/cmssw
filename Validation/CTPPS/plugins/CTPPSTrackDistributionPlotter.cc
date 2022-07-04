@@ -69,8 +69,8 @@ private:
     void init(bool pixel, double pitch) {
       const double bin_size_x = (pixel) ? pitch * cos(18.4 / 180. * M_PI) : 100E-3;
 
-      h2_y_vs_x = std::make_unique<TH2D>("", "", 300, -10., +70., 600, -30., +30.);
-      p_y_vs_x = std::make_unique<TProfile>("", "", 300, -10., +70.);
+      h2_y_vs_x = std::make_unique<TH2D>("", "", 562, -10., +70., 600, -30., +30.);
+      p_y_vs_x = std::make_unique<TProfile>("", "", 562, -10., +70.);
 
       int n_mi = ceil(10. / bin_size_x);
       int n_pl = ceil(70. / bin_size_x);
@@ -82,13 +82,13 @@ private:
       h_time = std::make_unique<TH1D>("", ";time", 500, -50., +50.);
 
       h2_de_x_vs_x =
-          std::make_unique<TH2D>("h2_de_x_vs_x", "h2_de_x_vs_x;x;distance in x axis", 300, -30., +30., 300, -3., +3.);
+          std::make_unique<TH2D>("h2_de_x_vs_x", "h2_de_x_vs_x;x;distance in x axis", 600, -30., +30., 300, -3., +3.);
       h2_de_x_vs_y =
-          std::make_unique<TH2D>("h2_de_x_vs_y", "h2_de_x_vs_y;y;distance in x axis", 300, -30., +30., 300, -3., +3.);
+          std::make_unique<TH2D>("h2_de_x_vs_y", "h2_de_x_vs_y;y;distance in x axis", 600, -30., +30., 300, -3., +3.);
       h2_de_y_vs_x =
-          std::make_unique<TH2D>("h2_de_y_vs_x", "h2_de_y_vs_x;x;distance in y axis", 300, -30., +30., 300, -3., +3.);
+          std::make_unique<TH2D>("h2_de_y_vs_x", "h2_de_y_vs_x;x;distance in y axis", 600, -30., +30., 300, -3., +3.);
       h2_de_y_vs_y =
-          std::make_unique<TH2D>("h2_de_y_vs_y", "h2_de_y_vs_y;y;distance in y axis", 300, -30., +30., 300, -3., +3.);
+          std::make_unique<TH2D>("h2_de_y_vs_y", "h2_de_y_vs_y;y;distance in y axis", 600, -30., +30., 300, -3., +3.);
 
       initialized = true;
     }

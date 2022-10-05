@@ -13,7 +13,7 @@
 */
 //
 // Original Author:  Andrea Bellora
-//         Created:  Wed, 22 Aug 2017 09:55:05 GMT
+//         Created:  Wed, 22 Aug 2017 09:55:05 GT
 //
 //
 
@@ -133,7 +133,8 @@ private:
   int maxNumberOfPlanesForTrack_;
   int minTracksPerEvent;
   int maxTracksPerEvent;
-  std::string producerTag;
+
+  edm::InputTag tracksTag,singleRPTag,multiRPTag;
 
   static const unsigned int totalNumberOfBunches_ = 3564;
   std::string bunchSelection_;
@@ -295,10 +296,10 @@ EfficiencyTool_2018DQMWorker::EfficiencyTool_2018DQMWorker(const edm::ParameterS
     : geomEsToken_(esConsumes<edm::Transition::BeginRun>()),
       lhcInfoToken_(esConsumes(edm::ESInputTag("", "")))
  {
-  producerTag = iConfig.getUntrackedParameter<std::string>("producerTag");
+  tracksTag = iConfig.getUntrackedParameter<edm::InputTag>("tracksTag");
 
   pixelLocalTrackToken_ =
-      consumes<edm::DetSetVector<CTPPSPixelLocalTrack>>(edm::InputTag("ctppsPixelLocalTracks", "", producerTag));
+      consumes<edm::DetSetVector<CTPPSPixelLocalTrack>>(tracksTag);
   minNumberOfPlanesForEfficiency_ = iConfig.getParameter<int>("minNumberOfPlanesForEfficiency");
   minNumberOfPlanesForTrack_ = iConfig.getParameter<int>("minNumberOfPlanesForTrack");
   maxNumberOfPlanesForTrack_ = iConfig.getParameter<int>("maxNumberOfPlanesForTrack");
@@ -339,9 +340,12 @@ EfficiencyTool_2018DQMWorker::EfficiencyTool_2018DQMWorker(const edm::ParameterS
   initialize();
   
   //INTERPOT
-  protonsToken_ = consumes<reco::ForwardProtonCollection>(edm::InputTag("ctppsProtons", "singleRP", producerTag));
+  singleRPTag = iConfig.getUntrackedParameter<edm::InputTag>("singleRPTag");
+  multiRPTag = iConfig.getUntrackedParameter<edm::InputTag>("multiRPTag");
+
+  protonsToken_ = consumes<reco::ForwardProtonCollection>(singleRPTag);
   multiRP_protonsToken_ =
-      consumes<reco::ForwardProtonCollection>(edm::InputTag("ctppsProtons", "multiRP", producerTag));
+      consumes<reco::ForwardProtonCollection>(multiRPTag);
   maxTracksInTagPot = iConfig.getUntrackedParameter<int>("maxTracksInTagPot");
   minTracksInTagPot = iConfig.getUntrackedParameter<int>("minTracksInTagPot");
   maxTracksInProbePot = iConfig.getUntrackedParameter<int>("maxTracksInProbePot");

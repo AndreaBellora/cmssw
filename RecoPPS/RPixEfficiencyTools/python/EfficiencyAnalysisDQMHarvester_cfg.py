@@ -7,7 +7,7 @@ from DQMServices.Core.DQMEDHarvester import DQMEDHarvester
 
 
 #SETUP PROCESS
-process = cms.Process("DQMHarvesterProcess", eras.Run2_2018,eras.run2_miniAOD_devel)
+process = cms.Process("DQMHarvesterProcess", eras.Run3)
 
 
 #SPECIFY INPUT PARAMETERS
@@ -29,19 +29,19 @@ options.register('outputDirectoryPath',
                 "directory in which the output ROOT file will be saved")
 
 options.register('campaign',
-                '',
+                'test',
                 VarParsing.VarParsing.multiplicity.singleton,
                 VarParsing.VarParsing.varType.string,
                 "")
 
 options.register('workflow',
-                '',
+                'efficiency',
                 VarParsing.VarParsing.multiplicity.singleton,
                 VarParsing.VarParsing.varType.string,
                 "")
 
 options.register('dataPeriod',
-                '',
+                'dataPeriod_placeholder',
                 VarParsing.VarParsing.multiplicity.singleton,
                 VarParsing.VarParsing.varType.string,
                 "")

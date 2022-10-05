@@ -13,7 +13,7 @@ fiducialYLow = [-99.,-99.,-99.,-99.]
 fiducialYHigh = [99.,99.,99.,99.]
 
 #SETUP PROCESS
-process = cms.Process("DQMWorkerProcess", eras.Run2_2018,eras.run2_miniAOD_devel)
+process = cms.Process("DQMWorkerProcess", eras.Run3)
 
 
 #SETUP PARAMETERS
@@ -62,6 +62,11 @@ options.register('suplementaryPlots',
                 VarParsing.VarParsing.multiplicity.singleton,
                 VarParsing.VarParsing.varType.bool,
                 "should add bin shifted hitTrackDistribution")
+options.register('maxEvents',
+                '',
+                VarParsing.VarParsing.multiplicity.singleton,
+                VarParsing.VarParsing.varType.int,
+                "Number of events to process")
 
 
 #INTERPOT
@@ -95,13 +100,14 @@ options.register('recoInfo',
                 VarParsing.VarParsing.multiplicity.singleton,
                 VarParsing.VarParsing.varType.int,
                 "CTPPSpixelLocalTrackReconstructionInfo proton variable - -1 for no selection")
+# Setting defaults
 options.maxChi2Prob = 0.999999
 options.maxTracksInTagPot = 99
 options.minTracksInTagPot = 0
 options.maxTracksInProbePot = 99
 options.minTracksInProbePot = 0
 options.recoInfo = -1
-
+options.maxEvents = -1
 
 
 options.parseArguments()
@@ -175,18 +181,17 @@ process.MessageLogger.statistics = cms.untracked.vstring()
 
 
 #CONFIGURE PROCESS
-process.maxEvents = cms.untracked.PSet( input = cms.untracked.int32(-1) )
+process.maxEvents = cms.untracked.PSet( input = cms.untracked.int32(options.maxEvents) )
 
 
 #SETUP GLOBAL TAG
-process.GlobalTag = GlobalTag(process.GlobalTag, '123X_dataRun2_v4')
+process.GlobalTag = GlobalTag(process.GlobalTag, 'auto:run3_data_prompt')
 
 
 #SETUP INPUT
 process.source = cms.Source("PoolSource",
     fileNames = inputFiles
 )
-
 
 #SETUP WORKER
 process.worker = DQMEDAnalyzer('EfficiencyTool_2018DQMWorker',
@@ -205,12 +210,21 @@ process.worker = DQMEDAnalyzer('EfficiencyTool_2018DQMWorker',
     fiducialXLow=cms.untracked.vdouble(fiducialXLow),
     fiducialYLow=cms.untracked.vdouble(fiducialYLow),
     fiducialYHigh=cms.untracked.vdouble(fiducialYHigh),
-    # producerTag=cms.untracked.string("CTPPSTestProtonReconstruction"),
-    producerTag=cms.untracked.string(""), #TODO: should deal with different producer tags  
-    # ex.  "ctppsPixelLocalTracks"     ""           "RECO" (phisics dataset)
-    # ex. "ctppsPixelLocalTracksAlCaRecoProducer"   ""                "ALCARECO"  (alcaPPS)
+    
+    # InputTags
+    tracksTag=cms.untracked.InputTag(("ctppsPixelLocalTracksAlCaRecoProducer","","RECO")), #TODO: should deal with different producer tags  
+    # ("ctppsPixelLocalTracks","","RECO") --> physics dataset
+    # ("ctppsPixelLocalTracksAlCaRecoProducer","","RECO") --> alcaPPS dataset
 
-    detectorTiltAngle=cms.untracked.double(18.4),
+    singleRPTag=cms.untracked.InputTag(("ctppsProtonsAlCaRecoProducer","singleRP","RECO")), #TODO: should deal with different producer tags  
+    # ("ctppsProtons", "singleRP", producerTag) --> physics dataset
+    # ("ctppsProtonsAlCaRecoProducer", "singleRP", "RECO") --> physics dataset
+
+    multiRPTag=cms.untracked.InputTag(("ctppsProtonsAlCaRecoProducer","multiRP","RECO")), #TODO: should deal with different producer tags  
+    # ("ctppsProtons", "multiRP", producerTag) --> physics dataset
+    # ("ctppsProtonsAlCaRecoProducer","multiRP","RECO") --> alcaPPS dataset
+    
+    detectorTiltAngle=cms.untracked.double(20.0),
     detectorRotationAngle=cms.untracked.double(-8),
 
     #FOR INTERPORT EFFICIENCY

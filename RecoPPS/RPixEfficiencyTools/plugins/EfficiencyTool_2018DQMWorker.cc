@@ -121,11 +121,16 @@ private:
   bool Cut(CTPPSPixelLocalTrack track, int arm, int station);
   void setGlobalBinSizes(CTPPSPixelDetId &rpId);
 
+  // Tokens to get products
   edm::EDGetTokenT<edm::DetSetVector<CTPPSPixelLocalTrack>> pixelLocalTrackToken_;
   edm::EDGetTokenT<edm::DetSetVector<CTPPSPixelRecHit>> pixelRecHitToken_;
   edm::ESGetToken<CTPPSGeometry, VeryForwardRealGeometryRecord> geomEsToken_;
   edm::ESGetToken<LHCInfo, LHCInfoRcd> lhcInfoToken_;
 
+  // InputTags for products
+  edm::InputTag tracksTag,singleRPTag,multiRPTag;
+
+  // Setup variables
   bool isCorrelationPlotEnabled;
   bool supplementaryPlots;
   int minNumberOfPlanesForEfficiency_;
@@ -134,13 +139,13 @@ private:
   int minTracksPerEvent;
   int maxTracksPerEvent;
 
-  edm::InputTag tracksTag,singleRPTag,multiRPTag;
-
+  // Global variables for selecting only specific bunches for analysis
   static const unsigned int totalNumberOfBunches_ = 3564;
   std::string bunchSelection_;
   std::string bunchListFileName_;
   bool validBunchArray_[totalNumberOfBunches_];
 
+  // Booking plots in DQM style
   MonitorElement *h1BunchCrossing_;
   MonitorElement *h1CrossingAngle_;
   std::map<CTPPSPixelDetId, MonitorElement *> h2ModuleHitMap_;
@@ -183,6 +188,7 @@ private:
   double detectorTiltAngle;
   double detectorRotationAngle;
 
+  // Variables for plotting
   int binGroupingX = 1;
   int binGroupingY = 1;
   int mapXbins = 200 / binGroupingX;
@@ -195,12 +201,14 @@ private:
   float fitXmax = 58.;
 
   std::vector<uint32_t> listOfPlanes_;
+
+  // Small shifts to apply to the binning of each station (helps avoiding weird edge patterns)
   std::map<CTPPSPixelDetId, int> binAlignmentParameters = {{CTPPSPixelDetId(0, 0, 3), 0},
                                                            {CTPPSPixelDetId(0, 2, 3), 0},
                                                            {CTPPSPixelDetId(1, 0, 3), 0},
                                                            {CTPPSPixelDetId(1, 2, 3), 0}};
 
-  int numberOfAttempts = 0;
+  // Variables to hold the fiducial region definition
   std::vector<double> fiducialXLowVector_;
   std::vector<double> fiducialYLowVector_;
   std::vector<double> fiducialYHighVector_;
@@ -208,10 +216,11 @@ private:
   std::map<std::pair<int, int>, double> fiducialYLow_;
   std::map<std::pair<int, int>, double> fiducialYHigh_;
 
-  //INTERPOT
+  // Interpot efficiency part
   bool Cut(CTPPSLocalTrackLite track);
   float Aperture(Float_t xangle, Int_t arm, TString era);
 
+  // Small shifts to apply to the binning of each station (helps avoiding weird edge patterns)
   std::map<CTPPSPixelDetId, double> mapXbin_changeCoordinate = {{CTPPSPixelDetId(0, 0, 3), 13},
                                                                 {CTPPSPixelDetId(0, 2, 3), 13},
                                                                 {CTPPSPixelDetId(1, 0, 3), 13},
@@ -243,6 +252,7 @@ private:
 
   // Number of times that a Tag proton matched more than one Probe
   std::map<CTPPSPixelDetId, uint32_t> overmatches;
+  
   std::map<CTPPSPixelDetId, uint32_t> tries;
 
   // output histograms
